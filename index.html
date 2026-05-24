@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلل الترددات والنغمات</title>
+    <!-- استدعاء مكتبة Meyda لتحليل النغمات المتداخلة والمفردة -->
+    <script src="https://unpkg.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f0f2f5; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: 20px auto; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 5px; }
+        button:hover { background: #0056b3; }
+        .result { font-size: 24px; font-weight: bold; color: #28a745; margin-top: 20px; }
+        .chroma-container { display: flex; justify-content: space-around; margin-top: 20px; direction: ltr; }
+        .note-bar { width: 25px; background: #e9ecef; border-radius: 3px; position: relative; height: 100px; display: flex; flex-direction: column-reverse; }
+        .fill { background: #ffc107; width: 100%; transition: height 0.1s ease; }
+        .label { font-size: 12px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>محلل الترددات الموسيقية 🎵</h1>
+
+    <!-- قسم المايكروفون المباشر -->
+    <div class="card">
+        <h3>🎙️ تحليل مباشر من المايكروفون (نغمة مفردة ومتداخلة)</h3>
+        <button id="start-mic">تشغيل المايكروفون</button>
+        <button id="stop-mic" style="background:#dc3545;">إيقاف</button>
+        <div class="result" id="mic-note">النغمة الحالية: --</div>
+    </div>
+
+    <!-- قسم ملف MP3 -->
+    <div class="card">
+        <h3>📁 تحليل ملف صوتی مسجل (MP3)</h3>
+        <input type="file" id="audio-file" accept="audio/mp3">
+        <br><br>
+        <button id="play-file">تشغيل وتحليل الملف</button>
+        <div class="result" id="file-note">النغمة المهيمنة: --</div>
+    </div>
+
+    <!-- لوحة عرض النغمات المتداخلة (Chromagram) -->
+    <div class="card">
+        <h3>🎹 تحليل النغمات المتداخلة (قوة النوتات الـ 12)</h3>
+        <div class="chroma-container" id="chroma-view"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
